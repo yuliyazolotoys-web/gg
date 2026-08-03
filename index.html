@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Таймер обратного отсчёта до важного события">
+  <title>Таймер до важного события</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Фоновые декоративные элементы -->
+  <div class="bg-shapes" aria-hidden="true">
+    <span class="shape shape-1"></span>
+    <span class="shape shape-2"></span>
+    <span class="shape shape-3"></span>
+  </div>
+
+  <div class="container">
+    <!-- Шапка сайта -->
+    <header class="header">
+      <div class="header__icon" aria-hidden="true">⏳</div>
+      <h1 class="header__title">Таймер до важного события</h1>
+      <p class="header__subtitle">Выберите событие и следите за обратным отсчётом</p>
+    </header>
+
+    <main class="main">
+      <!-- Блок выбора события -->
+      <section class="card card--selector" aria-labelledby="selector-title">
+        <h2 id="selector-title" class="card__title">Выберите событие</h2>
+
+        <div class="event-options" role="radiogroup" aria-label="Готовые события">
+          <label class="event-option">
+            <input type="radio" name="event-preset" value="birthday" class="event-option__input">
+            <span class="event-option__box">
+              <span class="event-option__emoji">🎂</span>
+              <span class="event-option__name">День рождения</span>
+            </span>
+          </label>
+
+          <label class="event-option">
+            <input type="radio" name="event-preset" value="vacation" class="event-option__input">
+            <span class="event-option__box">
+              <span class="event-option__emoji">🏖️</span>
+              <span class="event-option__name">Каникулы</span>
+            </span>
+          </label>
+
+          <label class="event-option">
+            <input type="radio" name="event-preset" value="newyear" class="event-option__input">
+            <span class="event-option__box">
+              <span class="event-option__emoji">🎄</span>
+              <span class="event-option__name">Новый год</span>
+            </span>
+          </label>
+
+          <label class="event-option">
+            <input type="radio" name="event-preset" value="custom" class="event-option__input">
+            <span class="event-option__box">
+              <span class="event-option__emoji">✏️</span>
+              <span class="event-option__name">Своё событие</span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Дополнительные поля: дата для пресетов и название+дата для своего события -->
+        <div class="custom-form" id="event-details-form" hidden>
+          <label class="field" id="custom-name-field" hidden>
+            <span class="field__label">Название события</span>
+            <input type="text" id="custom-name" class="field__input" placeholder="Например: Экзамен по математике" maxlength="80">
+          </label>
+          <label class="field" id="event-date-field" hidden>
+            <span class="field__label" id="event-date-label">Дата события</span>
+            <input type="date" id="event-date-input" class="field__input">
+          </label>
+        </div>
+
+        <button type="button" class="btn btn--primary" id="apply-event-btn">
+          Установить событие
+        </button>
+      </section>
+
+      <!-- Блок таймера -->
+      <section class="card card--timer" aria-labelledby="timer-title">
+        <h2 id="timer-title" class="visually-hidden">Обратный отсчёт</h2>
+
+        <div class="event-info">
+          <p class="event-info__label">Событие</p>
+          <h3 class="event-info__name" id="event-name">Выберите событие</h3>
+          <p class="event-info__date" id="event-date">—</p>
+        </div>
+
+        <!-- Сообщение, если событие уже прошло -->
+        <div class="countdown-past" id="countdown-past" hidden>
+          <span class="countdown-past__emoji">🎉</span>
+          <p class="countdown-past__text">Событие уже наступило!</p>
+        </div>
+
+        <!-- Основной таймер -->
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div class="countdown__item">
+            <span class="countdown__value" id="days">00</span>
+            <span class="countdown__label">дней</span>
+          </div>
+          <span class="countdown__separator">:</span>
+          <div class="countdown__item">
+            <span class="countdown__value" id="hours">00</span>
+            <span class="countdown__label">часов</span>
+          </div>
+          <span class="countdown__separator">:</span>
+          <div class="countdown__item">
+            <span class="countdown__value" id="minutes">00</span>
+            <span class="countdown__label">минут</span>
+          </div>
+          <span class="countdown__separator">:</span>
+          <div class="countdown__item">
+            <span class="countdown__value" id="seconds">00</span>
+            <span class="countdown__label">секунд</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Дополнительные блоки: факт, картинка, цитата -->
+      <div class="extras">
+        <article class="card card--extra card--fact">
+          <div class="card__badge">📚 Факт дня</div>
+          <p class="extra-text" id="fact-of-day">Загрузка...</p>
+        </article>
+
+        <article class="card card--extra card--image">
+          <div class="card__badge">🖼️ Картинка дня</div>
+          <div class="image-of-day" id="image-of-day" aria-label="Тематическая картинка дня">
+            <!-- Картинка генерируется через JavaScript -->
+          </div>
+        </article>
+
+        <article class="card card--extra card--quote">
+          <div class="card__badge">💬 Фраза дня</div>
+          <blockquote class="extra-quote" id="quote-of-day">Загрузка...</blockquote>
+        </article>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Школьный проект · Таймер обратного отсчёта · 2026</p>
+    </footer>
+  </div>
+
+  <!-- Модальное окно подтверждения смены события -->
+  <div class="modal-overlay" id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h2 class="modal__title" id="modal-title">Подтвердите выбор</h2>
+      <p class="modal__text" id="modal-text">Вы уверены, что хотите сменить событие?</p>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="modal-cancel">Отмена</button>
+        <button type="button" class="btn btn--primary" id="modal-confirm">Да, установить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Скрипты: сначала данные, затем логика приложения -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
